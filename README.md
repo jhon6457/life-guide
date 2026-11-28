@@ -44,22 +44,21 @@ Simple question? Answer directly. Complex build? Map the route first. High-impac
 
 The longer behavior example is in [`skills/life-guide/references/examples.md`](skills/life-guide/references/examples.md).
 
-## Output structure since 6.1.0 (fixed four sections)
+## Output behavior in 7.0.0
 
-Since 6.1.0, complex and multi-option answers follow a fixed order: **data → mind map → summary → action or exploration**.
+Complex questions no longer use one mandatory four-section template. The skill first identifies whether the user wants an answer, orientation, comparison, investigation, or execution, then chooses the smallest useful depth.
 
-1. **Data section first**: grouped by market / tech / cost / rules; every key data point carries source, query date, scope, source strength, and whether it is a primary source. No judgments mixed into the data.
-2. **Mind map after the data**: covers conclusion, key branches, evidence or unknowns, and the next step. Falls back to a plain-text tree when Mermaid cannot render.
-3. **Compact summary**: lead with a reasoned judgment based on the current evidence, then give the reasons, counterconditions, and key unknowns. Keep the judgment body within ~300 characters, use at most 1–2 key numbers, and leave detailed verified facts in the data section.
-4. **Action or exploration section last**: when the user wants to act, give a 100–200 character action section with what to do this week, cost, verification, current recommendation, switch conditions, and biggest unknown. When the user is exploring directions, give a concise exploration section with unexpanded routes, the unknowns that could change the ranking, and what to investigate next.
+- Simple facts and single-step tasks get a direct answer.
+- Exploration starts with materially different routes.
+- Personalized advice asks only for route-changing information and gives a decision map.
+- Fast decisions verify a few claims that could change the ranking and deliver a first usable judgment.
+- Major decisions expand evidence, alternatives, counterevidence, costs, risks, and switch conditions.
 
-Two hard rules take effect at the same time:
+Data, mind maps, judgment, route comparison, action, and exploration modules are used only when they help. A complex answer may use “data → map → judgment → action or exploration”, while simple questions stay short. Source strength, query dates, unknowns, and stop conditions remain explicit.
 
-- **Time-sensitive claims must be searched first**: prices, versions, laws, policies, platform rules, software and tools, jobs and market trends, public sentiment — verify against current sources before judging; when the latest data cannot be obtained, write "unverified as of the query date" instead of "the latest data shows".
-- **Source strength in four tiers**: primary source / reliable repost / summary only / original not obtained. Secondhand material must never be written up as "verified original text"; summary-only material is a lead, not a basis for conclusions.
+The skill updates its judgment when the user adds information, withdraws affected conclusions, and avoids repeating the entire background. See [`conversation-engine.md`](skills/life-guide/references/conversation-engine.md) and [`output-contract.md`](skills/life-guide/references/output-contract.md).
 
-Simple facts, pure writing, and stable common knowledge still get a short direct answer — no forced web search, no forced diagram.
-
+Time-sensitive claims still require current-source checks, and secondhand material is never presented as verified original text. When current evidence cannot be obtained, the answer says so.
 ## Installation
 
 **Copy the entire `life-guide/` directory, not only `SKILL.md`.** Reference files are loaded as needed. If they are missing, some rules cannot be reached. The standard package is in [`skills/life-guide/`](skills/life-guide/). A release ZIP is also available, with `life-guide/` as its top-level directory after extraction.
@@ -100,7 +99,7 @@ If both behaviors match, discovery and boundaries are working in that host. If t
 ## Evidence and maintenance documents
 
 - With/without-skill comparison and boundaries: [`docs/ab-evidence.md`](docs/ab-evidence.md)
-- Release audit for the current candidate: [`docs/release-audit-6.1.9.md`](docs/release-audit-6.1.9.md)
+- Release audit for the current candidate: [`docs/release-audit-7.0.0.md`](docs/release-audit-7.0.0.md)
 - Release plan and post-release observations: [`docs/release-plan.md`](docs/release-plan.md)
 - Behavior cases and run records: [`tests/`](tests/)
 - Package boundaries and maintenance rules: [`docs/architecture/package-boundaries.md`](docs/architecture/package-boundaries.md)
