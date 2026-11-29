@@ -44,7 +44,7 @@
 
 更完整的行为示例见 [`skills/life-guide/references/examples.md`](skills/life-guide/references/examples.md)。
 
-## 7.0.0 自适应输出
+## 7.1.0 自适应输出
 
 复杂问题不再强制套用同一份四段式。技能先判断用户是在要答案、方向、比较、调查还是执行，再按风险和对话阶段选择必要模块：
 
@@ -100,7 +100,7 @@ ls .claude/skills/life-guide/SKILL.md
 ## A/B 证据与文档
 
 - 有 / 无技能的对照证据与边界：[`docs/ab-evidence.md`](docs/ab-evidence.md)
-- 当前候选版发布前审计：[`docs/release-audit-7.0.0.md`](docs/release-audit-7.0.0.md)
+- 当前候选版发布前审计：[`docs/release-audit-7.1.0.md`](docs/release-audit-7.1.0.md)
 - 发布计划与发布后观察指标：[`docs/release-plan.md`](docs/release-plan.md)
 - 行为验收用例与运行记录：[`tests/`](tests/)（含评测协议、冻结基线与 A/B 原始输出）
 - 包边界与维护规则：[`docs/architecture/package-boundaries.md`](docs/architecture/package-boundaries.md)
