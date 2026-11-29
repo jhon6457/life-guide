@@ -44,7 +44,7 @@ Simple question? Answer directly. Complex build? Map the route first. High-impac
 
 The longer behavior example is in [`skills/life-guide/references/examples.md`](skills/life-guide/references/examples.md).
 
-## Output behavior in 7.0.0
+## Output behavior in 7.1.0
 
 Complex questions no longer use one mandatory four-section template. The skill first identifies whether the user wants an answer, orientation, comparison, investigation, or execution, then chooses the smallest useful depth.
 
@@ -99,7 +99,7 @@ If both behaviors match, discovery and boundaries are working in that host. If t
 ## Evidence and maintenance documents
 
 - With/without-skill comparison and boundaries: [`docs/ab-evidence.md`](docs/ab-evidence.md)
-- Release audit for the current candidate: [`docs/release-audit-7.0.0.md`](docs/release-audit-7.0.0.md)
+- Release audit for the current candidate: [`docs/release-audit-7.1.0.md`](docs/release-audit-7.1.0.md)
 - Release plan and post-release observations: [`docs/release-plan.md`](docs/release-plan.md)
 - Behavior cases and run records: [`tests/`](tests/)
 - Package boundaries and maintenance rules: [`docs/architecture/package-boundaries.md`](docs/architecture/package-boundaries.md)
